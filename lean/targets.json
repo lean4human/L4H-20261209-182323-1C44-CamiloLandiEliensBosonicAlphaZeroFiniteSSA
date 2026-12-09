@@ -24,6 +24,30 @@
           "value": "这个猜想检验在部分辛模为纯态时，四项 Rényi 条件互信息能否在零阶取有限非负值。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint is approached through positive α, so the pure-mode contribution uses 0^α=0. The empty subsystem gives entropy zero. A mixed ABC may contain pure modes. The real codomain excludes infinite limits.",
+        "correspondence": {
+          "conclusion": "The asserted proposition is existence of a real L with 0 ≤ L and convergence of the four-term function to L as α approaches zero within (0,1).",
+          "correspondence": "The frozen wording makes explicit the endpoint subquestion read from two passages of the paper. The Lean target uses a Hermitian spectral representative similar to iΩ_XV_X, and its half-sum agrees with the positive symplectic spectrum sum.",
+          "definitions": "Equations (8), (10), (11) and (14) give the symplectic form, physicality, Williamson spectrum and entropy. Equation (6) combines the four reduced entropies. Whole-mode principal submatrices implement the reductions after Eq. (46).",
+          "hypotheses": "The quantifiers range over every finite mode count, every real symmetric physical covariance and every triple of pairwise disjoint mode sets whose joint reduction has at least one symplectic eigenvalue greater than one.",
+          "reviewer": "site-review-E5ODkID6yjVdD49tsSykj7pMpA7oJYCxGm6lKuTZI3Y",
+          "scope": "The manuscript isolates order zero for mixed finite-mode bosonic Gaussian states. The positive-order validity interval, above-two sharpness and fermionic questions have their own source coordinates.",
+          "source_statement": "Section II.A, p. 3, after Eq. (18), discusses the finite limiting conditional information. Section IV.A, p. 5, after Eq. (46) and after Eq. (47), supplies the mixed-tripartite setting and the conjectured nonnegative range through order zero."
+        },
+        "dependencies": "The source correspondence uses Eqs. (6), (8), (10)–(14), (18) and (46)–(47) in the fixed v2 paper. The target imports Mathlib for matrix PSD, the Hermitian spectrum, real powers and filters.",
+        "domains": "The data types are finite whole-mode quadrature indices, real covariance matrices, finite mode subsets, complex Hermitian spectral operators and real Rényi orders and limits.",
+        "evidence": {
+          "audit_sha256": "c85db8d47e17ccd837437ea24a1b57ca4dce0a559e018ec4073ad2080cfba35b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b66b530ede68c177eebd73adcef15804dea4f5fe624cad410725bbaf0121b1ab"
+        },
+        "nonvacuity": "A product of two vacuum modes and one thermal mode satisfies the physical and mixedness hypotheses on three nonempty singleton subsystems, and the order filter is nontrivial. The handed-off mixed three-mode example witnesses genuine divergence.",
+        "preparer": "site-publication-e64ff1a6c89afe3ce3f4d165dd3566ee9bc24372",
+        "reviewer": "site-review-E5ODkID6yjVdD49tsSykj7pMpA7oJYCxGm6lKuTZI3Y",
+        "source_sha256": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2",
+        "target_digest": "f4adaa7be0569edff63e6268e57cf8781efff7dd343b215b3e0e78e5179995f2"
+      },
       "source": {
         "authors": [
           "Giancarlo Camilo",
@@ -36,7 +60,7 @@
         "revision": "e64ff1a6c89afe3ce3f4d165dd3566ee9bc24372",
         "sha256": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4adaa7be0569edff63e6268e57cf8781efff7dd343b215b3e0e78e5179995f2"
     }
   }
