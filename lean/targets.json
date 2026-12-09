@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182323-1C44-CamiloLandiEliensBosonicAlphaZeroFiniteSSA",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a bosonic Gaussian covariance \\(V\\), let \\(V_X\\) and \\(\\Omega_X\\) be the principal restrictions of the covariance and standard symplectic form to both quadratures of every mode in \\(X\\). For \\(0<\\alpha<1\\), set\n$$\ns_\\alpha(\\nu)=\\frac{\\log\\!\\left[\\left(\\frac{\\nu+1}{2}\\right)^\\alpha-\\left(\\frac{\\nu-1}{2}\\right)^\\alpha\\right]}{\\alpha-1},\n\\qquad\nS_\\alpha(V_X)=\\frac12\\sum_{\\lambda\\in\\operatorname{spec}(V_X^{1/2}(i\\Omega_X)V_X^{1/2})}s_\\alpha(|\\lambda|).\n$$\nCount eigenvalues with multiplicity and use the empty sum for \\(X=\\varnothing\\). Define\n$$\nI_\\alpha(A:C\\mid B)=S_\\alpha(V_{A\\cup B})+S_\\alpha(V_{B\\cup C})-S_\\alpha(V_{A\\cup B\\cup C})-S_\\alpha(V_B).\n$$\nFor every finite number of modes, every physical \\(V\\), and every triple of pairwise disjoint mode sets \\(A,B,C\\) for which the reduced state on \\(A\\cup B\\cup C\\) is mixed, does there exist an \\(L\\in\\mathbb{R}\\) such that\n$$\n\\lim_{\\substack{\\alpha\\to0\\\\0<\\alpha<1}} I_\\alpha(A:C\\mid B)=L,\\qquad L\\ge0.\n$$",
+          "title": "Finite order-zero strong subadditivity for mixed bosonic Gaussian states",
+          "value": "The conjecture asks whether the four-term Rényi conditional mutual information gives a finite nonnegative value at order zero even when some symplectic modes are pure."
+        },
+        "zh": {
+          "statement": "设 \\(V\\) 为玻色高斯态的协方差矩阵。对任意模集合 \\(X\\)，保留其中每个模的两个正交分量，得到协方差矩阵和标准辛形式的主子矩阵 \\(V_X\\) 与 \\(\\Omega_X\\)。对 \\(0<\\alpha<1\\)，定义\n$$\ns_\\alpha(\\nu)=\\frac{\\log\\!\\left[\\left(\\frac{\\nu+1}{2}\\right)^\\alpha-\\left(\\frac{\\nu-1}{2}\\right)^\\alpha\\right]}{\\alpha-1},\n\\qquad\nS_\\alpha(V_X)=\\frac12\\sum_{\\lambda\\in\\operatorname{spec}(V_X^{1/2}(i\\Omega_X)V_X^{1/2})}s_\\alpha(|\\lambda|).\n$$\n特征值按重数计入，\\(X=\\varnothing\\) 时取空和。定义\n$$\nI_\\alpha(A:C\\mid B)=S_\\alpha(V_{A\\cup B})+S_\\alpha(V_{B\\cup C})-S_\\alpha(V_{A\\cup B\\cup C})-S_\\alpha(V_B).\n$$\n对任意有限模数、任意物理协方差矩阵 \\(V\\) 和任意三个两两不交的模集合 \\(A,B,C\\)，若 \\(A\\cup B\\cup C\\) 上的约化态为混合态，是否存在 \\(L\\in\\mathbb{R}\\) 使得\n$$\n\\lim_{\\substack{\\alpha\\to0\\\\0<\\alpha<1}} I_\\alpha(A:C\\mid B)=L,\\qquad L\\ge0.\n$$",
+          "title": "混合玻色高斯态零阶 Rényi 熵的有限极限强次可加性",
+          "value": "这个猜想检验在部分辛模为纯态时，四项 Rényi 条件互信息能否在零阶取有限非负值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giancarlo Camilo",
+          "Gabriel T. Landi",
+          "Sebas Eliëns"
+        ],
+        "locator": "§ IV.A, p. 5, the restriction to mixed tripartite states and the conjecture after Eq. (47). § II.A, p. 3, Eq. (18) and the discussion of a finite limit for the conditional mutual information. Eqs. (6), (10), (11) and (14) give the definitions.",
+        "path": "README.md",
+        "prior_credit": "Camilo, Landi and Eliëns describe the order-zero limit and assert cancellation of the divergences in § II.A. In § IV.A they conjecture strong subadditivity down to order zero and give numerical evidence for the proposed interval. Adesso, Girolami and Serafini are credited in reference [45] for the order-two case. The registered endpoint uses the finite-limit wording on p. 3 and the mixed tripartite scope on p. 5.",
+        "revision": "e64ff1a6c89afe3ce3f4d165dd3566ee9bc24372",
+        "sha256": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2"
+      },
+      "state": "preparing",
+      "target_digest": "f4adaa7be0569edff63e6268e57cf8781efff7dd343b215b3e0e78e5179995f2"
+    }
+  }
 }
