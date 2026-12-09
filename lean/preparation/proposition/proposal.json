@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For \\(n\\ge0\\), use \\(\\Omega=\\bigoplus_{j=1}^n\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\). A physical covariance is a real symmetric \\(2n\\times 2n\\) matrix \\(V\\) with \\(V-i\\Omega\\succeq0\\) as a complex Hermitian matrix.",
+      "id": "physical-covariance",
+      "lean_fragment": "def BosonicAlphaZeroSSA.symplecticForm (n : ℕ) :\n    Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ :=\n  fun p q =>\n    if p.1 = q.1 then\n      if p.2 = q.2 then 0 else if p.2 = 0 then 1 else -1\n    else 0\n\ndef BosonicAlphaZeroSSA.physicalCovariance {n : ℕ}\n    (V : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) : Prop :=\n  V.IsSymm ∧\n    (V.map Complex.ofReal -\n      Complex.I • (BosonicAlphaZeroSSA.symplecticForm n).map Complex.ofReal).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bosonic Gaussian covariance \\(V\\), let \\(V_X\\) and \\(\\Omega_X\\) be the principal restrictions of the covariance and standard symplectic form to both quadratures of every mode in \\(X\\).",
+      "id": "whole-mode-reductions",
+      "lean_fragment": "def BosonicAlphaZeroSSA.restrictModes {n : ℕ}\n    (V : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) (X : Finset (Fin n)) :\n    Matrix {p : Fin n × Fin 2 // p.1 ∈ X} {p : Fin n × Fin 2 // p.1 ∈ X} ℝ :=\n  V.submatrix Subtype.val Subtype.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_\\alpha(\\nu)=\\frac{\\log\\!\\left[\\left(\\frac{\\nu+1}{2}\\right)^\\alpha-\\left(\\frac{\\nu-1}{2}\\right)^\\alpha\\right]}{\\alpha-1},",
+      "id": "mode-entropy",
+      "lean_fragment": "noncomputable def BosonicAlphaZeroSSA.modeEntropy (α ν : ℝ) : ℝ :=\n  Real.log (((ν + 1) / 2) ^ α - ((ν - 1) / 2) ^ α) / (α - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_\\alpha(V_X)=\\frac12\\sum_{\\lambda\\in\\operatorname{spec}(V_X^{1/2}(i\\Omega_X)V_X^{1/2})}s_\\alpha(|\\lambda|).\n$$\nCount eigenvalues with multiplicity and use the empty sum for \\(X=\\varnothing\\).",
+      "id": "spectral-entropy",
+      "lean_fragment": "noncomputable def BosonicAlphaZeroSSA.symplecticOperator {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (V ω : Matrix ι ι ℝ) : Matrix ι ι ℂ :=\n  CFC.sqrt (V.map Complex.ofReal) * (Complex.I • ω.map Complex.ofReal) *\n    CFC.sqrt (V.map Complex.ofReal)\n\ndef BosonicAlphaZeroSSA.isMixed {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (V ω : Matrix ι ι ℝ) : Prop :=\n  ∃ h : (BosonicAlphaZeroSSA.symplecticOperator V ω).IsHermitian,\n    ∃ j, 1 < |h.eigenvalues j|\n\nnoncomputable def BosonicAlphaZeroSSA.modeEntropy (α ν : ℝ) : ℝ :=\n  Real.log (((ν + 1) / 2) ^ α - ((ν - 1) / 2) ^ α) / (α - 1)\n\nnoncomputable def BosonicAlphaZeroSSA.entropy {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (α : ℝ) (V ω : Matrix ι ι ℝ) : ℝ :=\n  if h : (BosonicAlphaZeroSSA.symplecticOperator V ω).IsHermitian then\n    (1 / 2 : ℝ) * ∑ j, BosonicAlphaZeroSSA.modeEntropy α |h.eigenvalues j|\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mixedness of the reduced tripartite state means that at least one of its symplectic eigenvalues is strictly greater than \\(1\\). Its other symplectic eigenvalues and those of its reductions may equal \\(1\\).",
+      "id": "mixed-tripartite-state",
+      "lean_fragment": "def BosonicAlphaZeroSSA.isMixed {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (V ω : Matrix ι ι ℝ) : Prop :=\n  ∃ h : (BosonicAlphaZeroSSA.symplecticOperator V ω).IsHermitian,\n    ∃ j, 1 < |h.eigenvalues j|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite number of modes, every physical \\(V\\), and every triple of pairwise disjoint mode sets \\(A,B,C\\) for which the reduced state on \\(A\\cup B\\cup C\\) is mixed, does there exist an \\(L\\in\\mathbb{R}\\) such that",
+      "id": "universal-tripartitions",
+      "lean_fragment": "  ∀ (n : ℕ) (V : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ),\n    BosonicAlphaZeroSSA.physicalCovariance V →\n    ∀ A B C : Finset (Fin n), Disjoint A B → Disjoint A C → Disjoint B C →\n      let Vₓ := BosonicAlphaZeroSSA.restrictModes V\n      let ωₓ := BosonicAlphaZeroSSA.restrictModes (BosonicAlphaZeroSSA.symplecticForm n)\n      BosonicAlphaZeroSSA.isMixed (Vₓ (A ∪ B ∪ C)) (ωₓ (A ∪ B ∪ C)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_\\alpha(A:C\\mid B)=S_\\alpha(V_{A\\cup B})+S_\\alpha(V_{B\\cup C})-S_\\alpha(V_{A\\cup B\\cup C})-S_\\alpha(V_B).",
+      "id": "conditional-information",
+      "lean_fragment": "          (fun α => S α (A ∪ B) + S α (B ∪ C) - S α (A ∪ B ∪ C) - S α B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist an \\(L\\in\\mathbb{R}\\) such that\n$$\n\\lim_{\\substack{\\alpha\\to0\\\\0<\\alpha<1}} I_\\alpha(A:C\\mid B)=L,\\qquad L\\ge0.\n$$",
+      "id": "finite-nonnegative-right-limit",
+      "lean_fragment": "      ∃ L : ℝ, 0 ≤ L ∧\n        Filter.Tendsto\n          (fun α => S α (A ∪ B) + S α (B ∪ C) - S α (A ∪ B ∪ C) - S α B)\n          (nhdsWithin (0 : ℝ) (Set.Ioo 0 1)) (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e64ff1a6c89afe3ce3f4d165dd3566ee9bc24372",
+  "reading": {
+    "en": {
+      "contribution": "The frozen covariance formulation turns the endpoint discussion into one precise proposition about a finite right limit. It retains the physical uncertainty condition, the full mixed-state scope and all four reductions.",
+      "credit": "Giancarlo Camilo, Gabriel T. Landi and Sebas Eliëns give the definitions, the finite-limit discussion and the conjectured validity range in arXiv:1810.07070v2. Their Eq. (47) reviews the order-two result of Adesso, Girolami and Serafini.",
+      "motivation": "The Rényi conditional mutual information is a four-term entropy combination. The order-zero question asks whether its value remains finite and nonnegative when a mixed Gaussian state may contain pure symplectic modes.",
+      "statement": "For a bosonic Gaussian covariance \\(V\\), let \\(V_X\\) and \\(\\Omega_X\\) be the principal restrictions of the covariance and standard symplectic form to both quadratures of every mode in \\(X\\). For \\(0<\\alpha<1\\), set\n$$\ns_\\alpha(\\nu)=\\frac{\\log\\!\\left[\\left(\\frac{\\nu+1}{2}\\right)^\\alpha-\\left(\\frac{\\nu-1}{2}\\right)^\\alpha\\right]}{\\alpha-1},\n\\qquad\nS_\\alpha(V_X)=\\frac12\\sum_{\\lambda\\in\\operatorname{spec}(V_X^{1/2}(i\\Omega_X)V_X^{1/2})}s_\\alpha(|\\lambda|).\n$$\nCount eigenvalues with multiplicity and use the empty sum for \\(X=\\varnothing\\). Define\n$$\nI_\\alpha(A:C\\mid B)=S_\\alpha(V_{A\\cup B})+S_\\alpha(V_{B\\cup C})-S_\\alpha(V_{A\\cup B\\cup C})-S_\\alpha(V_B).\n$$\nFor every finite number of modes, every physical \\(V\\), and every triple of pairwise disjoint mode sets \\(A,B,C\\) for which the reduced state on \\(A\\cup B\\cup C\\) is mixed, does there exist an \\(L\\in\\mathbb{R}\\) such that\n$$\n\\lim_{\\substack{\\alpha\\to0\\\\0<\\alpha<1}} I_\\alpha(A:C\\mid B)=L,\\qquad L\\ge0.\n$$",
+      "title": "Finite order-zero strong subadditivity for mixed bosonic Gaussian states"
+    },
+    "zh": {
+      "contribution": "冻结命题将零阶端点写成有限非负实右极限的存在性问题，保留物理协方差条件、混合态范围、整模约化和四项熵的顺序。",
+      "credit": "Giancarlo Camilo、Gabriel T. Landi 与 Sebas Eliëns 在 arXiv:1810.07070v2 给出定义、讨论有限极限并提出强次可加性区间猜想。式 (47) 重述 Adesso、Girolami 与 Serafini 的二阶结果。",
+      "motivation": "Rényi 条件互信息由四项熵组成。原文讨论零阶时发散项抵消，混合玻色高斯态却仍可含纯辛模，因此有限性与非负性都需要明确检验。",
+      "statement": "设 \\(V\\) 为玻色高斯态的协方差矩阵。对任意模集合 \\(X\\)，保留其中每个模的两个正交分量，得到协方差矩阵和标准辛形式的主子矩阵 \\(V_X\\) 与 \\(\\Omega_X\\)。对 \\(0<\\alpha<1\\)，定义\n$$\ns_\\alpha(\\nu)=\\frac{\\log\\!\\left[\\left(\\frac{\\nu+1}{2}\\right)^\\alpha-\\left(\\frac{\\nu-1}{2}\\right)^\\alpha\\right]}{\\alpha-1},\n\\qquad\nS_\\alpha(V_X)=\\frac12\\sum_{\\lambda\\in\\operatorname{spec}(V_X^{1/2}(i\\Omega_X)V_X^{1/2})}s_\\alpha(|\\lambda|).\n$$\n特征值按重数计入，\\(X=\\varnothing\\) 时取空和。定义\n$$\nI_\\alpha(A:C\\mid B)=S_\\alpha(V_{A\\cup B})+S_\\alpha(V_{B\\cup C})-S_\\alpha(V_{A\\cup B\\cup C})-S_\\alpha(V_B).\n$$\n对任意有限模数、任意物理协方差矩阵 \\(V\\) 和任意三个两两不交的模集合 \\(A,B,C\\)，若 \\(A\\cup B\\cup C\\) 上的约化态为混合态，是否存在 \\(L\\in\\mathbb{R}\\) 使得\n$$\n\\lim_{\\substack{\\alpha\\to0\\\\0<\\alpha<1}} I_\\alpha(A:C\\mid B)=L,\\qquad L\\ge0.\n$$",
+      "title": "混合玻色高斯态零阶 Rényi 熵的有限极限强次可加性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182323-1C44-CamiloLandiEliensBosonicAlphaZeroFiniteSSA",
+  "review_scope": {
+    "boundary_cases": "The endpoint is approached through positive α, so the pure-mode contribution uses 0^α=0. The empty subsystem gives entropy zero. A mixed ABC may contain pure modes. The real codomain excludes infinite limits.",
+    "correspondence": {
+      "conclusion": "The asserted proposition is existence of a real L with 0 ≤ L and convergence of the four-term function to L as α approaches zero within (0,1).",
+      "correspondence": "The frozen wording makes explicit the endpoint subquestion read from two passages of the paper. The Lean target uses a Hermitian spectral representative similar to iΩ_XV_X, and its half-sum agrees with the positive symplectic spectrum sum.",
+      "definitions": "Equations (8), (10), (11) and (14) give the symplectic form, physicality, Williamson spectrum and entropy. Equation (6) combines the four reduced entropies. Whole-mode principal submatrices implement the reductions after Eq. (46).",
+      "hypotheses": "The quantifiers range over every finite mode count, every real symmetric physical covariance and every triple of pairwise disjoint mode sets whose joint reduction has at least one symplectic eigenvalue greater than one.",
+      "reviewer": "site-review-E5ODkID6yjVdD49tsSykj7pMpA7oJYCxGm6lKuTZI3Y",
+      "scope": "The manuscript isolates order zero for mixed finite-mode bosonic Gaussian states. The positive-order validity interval, above-two sharpness and fermionic questions have their own source coordinates.",
+      "source_statement": "Section II.A, p. 3, after Eq. (18), discusses the finite limiting conditional information. Section IV.A, p. 5, after Eq. (46) and after Eq. (47), supplies the mixed-tripartite setting and the conjectured nonnegative range through order zero."
+    },
+    "dependencies": "The source correspondence uses Eqs. (6), (8), (10)–(14), (18) and (46)–(47) in the fixed v2 paper. The target imports Mathlib for matrix PSD, the Hermitian spectrum, real powers and filters.",
+    "domains": "The data types are finite whole-mode quadrature indices, real covariance matrices, finite mode subsets, complex Hermitian spectral operators and real Rényi orders and limits.",
+    "nonvacuity": "A product of two vacuum modes and one thermal mode satisfies the physical and mixedness hypotheses on three nonempty singleton subsystems, and the order filter is nontrivial. The handed-off mixed three-mode example witnesses genuine divergence.",
+    "preparer": "site-publication-e64ff1a6c89afe3ce3f4d165dd3566ee9bc24372",
+    "reviewer": "site-review-E5ODkID6yjVdD49tsSykj7pMpA7oJYCxGm6lKuTZI3Y",
+    "source_sha256": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2",
+    "target_digest": "f4adaa7be0569edff63e6268e57cf8781efff7dd343b215b3e0e78e5179995f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giancarlo Camilo",
+      "Gabriel T. Landi",
+      "Sebas Eliëns"
+    ],
+    "locator": "§ IV.A, p. 5, the restriction to mixed tripartite states and the conjecture after Eq. (47). § II.A, p. 3, Eq. (18) and the discussion of a finite limit for the conditional mutual information. Eqs. (6), (10), (11) and (14) give the definitions.",
+    "path": "README.md",
+    "prior_credit": "Camilo, Landi and Eliëns describe the order-zero limit and assert cancellation of the divergences in § II.A. In § IV.A they conjecture strong subadditivity down to order zero and give numerical evidence for the proposed interval. Adesso, Girolami and Serafini are credited in reference [45] for the order-two case. The registered endpoint uses the finite-limit wording on p. 3 and the mixed tripartite scope on p. 5.",
+    "revision": "e64ff1a6c89afe3ce3f4d165dd3566ee9bc24372",
+    "sha256": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2"
+  },
+  "source_digest": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2",
+  "sources": {
+    "README.md": {
+      "sha256": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef BosonicAlphaZeroSSA.symplecticForm (n : ℕ) :\n    Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ :=\n  fun p q =>\n    if p.1 = q.1 then\n      if p.2 = q.2 then 0 else if p.2 = 0 then 1 else -1\n    else 0\n\ndef BosonicAlphaZeroSSA.physicalCovariance {n : ℕ}\n    (V : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) : Prop :=\n  V.IsSymm ∧\n    (V.map Complex.ofReal -\n      Complex.I • (BosonicAlphaZeroSSA.symplecticForm n).map Complex.ofReal).PosSemidef\n\ndef BosonicAlphaZeroSSA.restrictModes {n : ℕ}\n    (V : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) (X : Finset (Fin n)) :\n    Matrix {p : Fin n × Fin 2 // p.1 ∈ X} {p : Fin n × Fin 2 // p.1 ∈ X} ℝ :=\n  V.submatrix Subtype.val Subtype.val\n\nnoncomputable def BosonicAlphaZeroSSA.symplecticOperator {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (V ω : Matrix ι ι ℝ) : Matrix ι ι ℂ :=\n  CFC.sqrt (V.map Complex.ofReal) * (Complex.I • ω.map Complex.ofReal) *\n    CFC.sqrt (V.map Complex.ofReal)\n\ndef BosonicAlphaZeroSSA.isMixed {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (V ω : Matrix ι ι ℝ) : Prop :=\n  ∃ h : (BosonicAlphaZeroSSA.symplecticOperator V ω).IsHermitian,\n    ∃ j, 1 < |h.eigenvalues j|\n\nnoncomputable def BosonicAlphaZeroSSA.modeEntropy (α ν : ℝ) : ℝ :=\n  Real.log (((ν + 1) / 2) ^ α - ((ν - 1) / 2) ^ α) / (α - 1)\n\nnoncomputable def BosonicAlphaZeroSSA.entropy {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (α : ℝ) (V ω : Matrix ι ι ℝ) : ℝ :=\n  if h : (BosonicAlphaZeroSSA.symplecticOperator V ω).IsHermitian then\n    (1 / 2 : ℝ) * ∑ j, BosonicAlphaZeroSSA.modeEntropy α |h.eigenvalues j|\n  else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (V : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ),\n    BosonicAlphaZeroSSA.physicalCovariance V →\n    ∀ A B C : Finset (Fin n), Disjoint A B → Disjoint A C → Disjoint B C →\n      let Vₓ := BosonicAlphaZeroSSA.restrictModes V\n      let ωₓ := BosonicAlphaZeroSSA.restrictModes (BosonicAlphaZeroSSA.symplecticForm n)\n      BosonicAlphaZeroSSA.isMixed (Vₓ (A ∪ B ∪ C)) (ωₓ (A ∪ B ∪ C)) →\n      let S := fun (α : ℝ) (X : Finset (Fin n)) =>\n        BosonicAlphaZeroSSA.entropy α (Vₓ X) (ωₓ X)\n      ∃ L : ℝ, 0 ≤ L ∧\n        Filter.Tendsto\n          (fun α => S α (A ∪ B) + S α (B ∪ C) - S α (A ∪ B ∪ C) - S α B)\n          (nhdsWithin (0 : ℝ) (Set.Ioo 0 1)) (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "f4adaa7be0569edff63e6268e57cf8781efff7dd343b215b3e0e78e5179995f2"
+  },
+  "target_id": "proposition"
+}

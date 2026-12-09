@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural n includes zero. The empty covariance has an empty spectrum and so cannot satisfy the subsequent mixedness requirement. Positive semidefiniteness allows eigenvalues on the uncertainty boundary.",
+      "clause": "physical-covariance",
+      "conclusion": "Only matrices satisfying this predicate enter the endpoint assertion. Physicality is an antecedent and is preserved when passing to principal whole-mode submatrices.",
+      "definitions": "The indices Fin n × Fin 2 place q and p together. The same-mode off-diagonal entries are +1 and −1 as in iσ_y in Eq. (8). V.IsSymm is real symmetry.",
+      "dependencies": "Equation (8) supplies Ω and Eq. (10) supplies the uncertainty criterion. The Lean representation uses Mathlib real and complex matrices and PosSemidef.",
+      "hypotheses": "The physicality predicate is real symmetry and complex positive semidefiniteness of V − iΩ. The minus sign and vacuum normalization agree with Eqs. (9)–(11).",
+      "nonvacuity": "A diagonal product covariance with one thermal block 2I and vacuum blocks I is physical. Each block of V − iΩ has eigenvalues ν±1 and the thermal mode makes the tripartite state mixed.",
+      "quantifiers": "Equation (8) gives one quadrature pair for each mode. The outer Lean binders range over every natural n and every real square matrix on those pairs.",
+      "scope_and_credit": "Camilo, Landi and Eliëns use the centered covariance normalization for finite bosonic systems. Centering by displacement leaves subsystem entropies unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives an empty index type and empty matrices. Restriction to the entire ambient set recovers the full form up to the canonical reindexing.",
+      "clause": "whole-mode-reductions",
+      "conclusion": "V_X and Ω_X give the physical covariance and symplectic form for the reduced Gaussian state used in the four entropy terms.",
+      "definitions": "The subtype condition p.1 ∈ X keeps both values of p.2. Subtype.val embeds that set of quadrature indices and yields the same row and column index sets.",
+      "dependencies": "The paragraph after Eq. (46) describes reductions by discarding traced-out blocks. Lean applies Matrix.submatrix to both V and the form from Eq. (8).",
+      "hypotheses": "X is a finite set of modes. No requirement places the unused ambient modes in A, B or C. The principal restriction of the uncertainty matrix still satisfies Eq. (10).",
+      "nonvacuity": "Single-mode reductions of a three-mode covariance retain precisely two quadratures. A two-mode union retains four quadratures, including any covariance between the modes.",
+      "quantifiers": "For each mode subset X of the finite ambient system, both the covariance and the symplectic form are restricted using exactly the same whole-mode indices.",
+      "scope_and_credit": "The principal submatrix model follows the bosonic reduction rule given by the original authors in § IV.A and retains the covariance formulation of § II.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When ν=1 and α>0 the second power is zero and the first is one, giving entropy zero. The limit evaluates positive orders approaching zero within the domain.",
+      "clause": "mode-entropy",
+      "conclusion": "One positive symplectic eigenvalue contributes exactly s_α(ν), the summand of the bosonic Gaussian entropy formula in Eq. (14).",
+      "definitions": "The numerator is the natural log of a difference of two real powers, with bases (ν+1)/2 and (ν−1)/2. The denominator α−1 matches Eq. (14).",
+      "dependencies": "Equation (14) supplies the formula, using the covariance normalization of Eqs. (10)–(13). The Lean code uses Real.log and real powers.",
+      "hypotheses": "Physicality gives ν ≥ 1. On 0 < α < 1 the first power strictly exceeds the second and α−1 is nonzero, so the displayed real formula is well-defined.",
+      "nonvacuity": "A thermal mode with ν=2 gives strictly positive bases of unequal size and a well-defined finite entropy at every fixed order in the displayed interval.",
+      "quantifiers": "The scalar function is used at each absolute spectral eigenvalue of each reduction, with a common real order 0 < α < 1 in the endpoint calculation.",
+      "scope_and_credit": "The scalar definition is the authors’ Eq. (14). The order-zero analysis uses this positive-order formula as the approach to the endpoint discussed after Eq. (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum over an empty index type is zero. A vacuum spectral pair contributes zero for positive order, and repeated eigenvalues are included separately.",
+      "clause": "spectral-entropy",
+      "conclusion": "The CFC square root yields the Hermitian operator on the physical domain. The entropy’s Hermitian branch implements Eq. (14) with multiplicity, and its totalization off that branch has no effect on physical inputs.",
+      "definitions": "For a physical V_X, the Hermitian V_X^{1/2}(iΩ_X)V_X^{1/2} is similar to iΩ_XV_X. Williamson form gives pairs ±ν_j, so the half-sum of absolute-spectrum terms gives one term per mode.",
+      "dependencies": "The principal uncertainty condition and Ω_X²=−I supply the physical covariance domain. Equation (11) gives the positive symplectic spectrum and Eq. (14) gives its entropy sum.",
+      "hypotheses": "Testing V_X−iΩ_X on real vectors gives V_X positive semidefinite. A real null vector would lie in the kernel of the uncertainty matrix and hence of invertible Ω_X. Thus V_X is positive definite in nonempty dimension.",
+      "nonvacuity": "One thermal block with covariance νI gives operator iνΩ with spectrum ±ν, so the half-sum gives the single nonzero scalar contribution from the thermal mode.",
+      "quantifiers": "For each finite reduction X and each order used by the target, the sum runs over every eigenvalue indexed by the full quadrature type, with its multiplicity.",
+      "scope_and_credit": "The paper sums over positive symplectic eigenvalues. The paired Hermitian spectrum in the frozen target is an equivalent covariance calculation for those finite Gaussian states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-vacuum spectrum and the empty triple fail mixedness. A spectrum containing both 1 and a value above 1 satisfies mixedness, as intended.",
+      "clause": "mixed-tripartite-state",
+      "conclusion": "The target covers the mixed tripartite cases considered after Eq. (46), including states that contain both pure and mixed Williamson modes.",
+      "definitions": "In the Gaussian normal form of Eqs. (11)–(13), ν=1 is a pure vacuum mode and ν>1 is a mixed thermal mode. A product of these modes is mixed exactly when one factor is mixed.",
+      "dependencies": "This clause uses the absolute spectrum of symplecticOperator, the physical lower bound from § II.A, and the restriction rule of § IV.A.",
+      "hypotheses": "The parent implication applies isMixed to V restricted to A∪B∪C and to the symplectic form on that same set. Hermiticity holds on this physical domain.",
+      "nonvacuity": "A tripartite product of two vacuum modes and one independent thermal mode has symplectic spectrum (1,2,1) and satisfies the exact existential condition.",
+      "quantifiers": "There must exist at least one spectral eigenvalue of the ABC reduction with absolute value strictly above one. The other eigenvalues are subject to the ordinary physical bound.",
+      "scope_and_credit": "The mixed-state scope comes from the authors’ discussion after Eq. (46). The target makes that scope explicit via the Gaussian normal form in Eqs. (11)–(13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual sets can be empty where the ABC union still satisfies mixedness. Empty sets produce the corresponding coincident reductions in the four-term expression.",
+      "clause": "universal-tripartitions",
+      "conclusion": "This represents all finite mixed Gaussian tripartitions. A larger ambient covariance reduces to a physical mixed covariance on ABC, and every finite mixed tripartition can be taken as its own ambient system.",
+      "definitions": "The three Finsets select modes and Lean asserts disjointness separately for AB, AC and BC. The ABC covariance is the restriction to their union.",
+      "dependencies": "Equation (46) gives the three-block structure. The reductions of this block matrix and Eq. (6) determine the domains and combinations used in the target.",
+      "hypotheses": "The antecedents are physicality of the ambient V, three pairwise disjointness conditions, and mixedness of the ABC reduction. Additional ambient modes are unrestricted.",
+      "nonvacuity": "Three singleton mode sets are pairwise disjoint and exhaust a three-mode system. A covariance with one thermal mode and two vacuum modes satisfies mixedness for their union.",
+      "quantifiers": "The endpoint implication is universal over finite n, V, and A, B and C. For each choice meeting physicality, disjointness and mixedness, a limit L may depend on that choice.",
+      "scope_and_credit": "The frozen question isolates the finite zero endpoint from the general bosonic conjecture in § IV.A. The finite n formulation follows the setting of § II.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A or C is empty, equal terms cancel identically. An empty B contributes an empty entropy and gives the corresponding Rényi mutual information.",
+      "clause": "conditional-information",
+      "conclusion": "The function in Filter.Tendsto is precisely the real-valued four-term Rényi conditional mutual information whose finite limit is queried.",
+      "definitions": "The signs and subscripts in Eq. (6) are +AB, +BC, −ABC, −B. Each occurrence of S in Lean restricts both matrices before taking covariance entropy.",
+      "dependencies": "Equation (6) supplies the signs of the combination and § IV.A provides the tripartite block convention. The spectral entropy builds on Eqs. (11)–(14).",
+      "hypotheses": "The common physical ambient covariance supplies physical principal reductions on all four sets. Pairwise disjointness identifies the unions with the paper’s composite subsystems.",
+      "nonvacuity": "For three nonempty singletons the AB, BC, ABC and B terms refer to all four types of reductions. Product thermal covariances give exact cancellation and a finite zero limit.",
+      "quantifiers": "At each order in the approach interval all four terms use the same α and the same tripartition, with each term computed on its indicated mode subset.",
+      "scope_and_credit": "This is the authors’ Eq. (6) evaluated with bosonic Gaussian Rényi entropies. It is a four-term combination taken at each positive order before passage to the limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero limit is admitted by 0 ≤ L. Divergence to positive infinity, or failure of convergence to any real number, violates the existence assertion.",
+      "clause": "finite-nonnegative-right-limit",
+      "conclusion": "The conclusion asserts existence of a finite nonnegative right limit. It is the affirmative proposition corresponding to the question in the frozen manuscript.",
+      "definitions": "The domain filter nhdsWithin 0 (Ioo 0 1) is the approach to zero from above through positive orders below one. The codomain nhds L is the usual neighborhood filter on ℝ.",
+      "dependencies": "The finite-limit discussion after Eq. (18) supplies finiteness and the Fig. 1 conjecture supplies the nonnegative direction. The approach evaluates Eq. (14), with Eq. (6) combining the terms.",
+      "hypotheses": "Physicality, disjointness and mixedness apply to the fixed input while α varies. The restriction α<1 removes the pole at one and gives the same local right-hand approach at zero.",
+      "nonvacuity": "The domain filter has positive orders arbitrarily close to zero. The three-mode example in the handoff is admissible and its four-term value diverges, so finite convergence is a substantive obligation.",
+      "quantifiers": "After all admissibility conditions are fixed, there must exist a real L such that the whole four-term function tends to L and L is nonnegative.",
+      "scope_and_credit": "The paper discusses finite cancellation in § II.A and conjectures SSA through order zero in § IV.A. The frozen target combines those passages as the mixed bosonic finite-limit subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b66b530ede68c177eebd73adcef15804dea4f5fe624cad410725bbaf0121b1ab",
+  "repository": "lean4human/L4H-20261209-182323-1C44-CamiloLandiEliensBosonicAlphaZeroFiniteSSA",
+  "reviewer_operation": "site-review-E5ODkID6yjVdD49tsSykj7pMpA7oJYCxGm6lKuTZI3Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript’s entire endpoint proposition and its definitions are accounted for by the covariance, restrictions, scalar entropy, spectral entropy, mixedness, quantifier, four-term and finite-limit clauses. They recover the finite conditional limit discussed after Eq. (18), the scope after Eq. (46) and the nonnegative direction of the conjecture after Eq. (47). Equation (14) supplies the positive-order formula used for the approach to zero. The other ranges and state classes are separately located in the same paper.",
+  "source_digest": "8e1bf053bc8dae5035b893f732c5e2de0687c31c6b864c9474dcbab6b1ac59a2",
+  "target_id": "proposition"
+}
